@@ -41,7 +41,7 @@ from .const import (
 
 _LOGGER = logging.getLogger(__name__)
 
-PLATFORMS: list[Platform] = [Platform.WEATHER, Platform.SENSOR, Platform.BINARY_SENSOR]
+PLATFORMS: list[Platform] = [Platform.WEATHER, Platform.SENSOR, Platform.BINARY_SENSOR, Platform.SWITCH]
 
 
 async def async_register_frontend_and_panel(hass: HomeAssistant, entry: ConfigEntry) -> None:
@@ -178,6 +178,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 async def async_reload_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     """Recharge l'entrée suite à un changement d'options."""
+    await async_register_frontend_and_panel(hass, entry)
     await hass.config_entries.async_reload(entry.entry_id)
 
 
